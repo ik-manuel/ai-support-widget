@@ -25,26 +25,6 @@ class VerifyWidgetOrigin
 
         $originHost = $this->normalizeOriginHost($origin);
 
-        // In local or testing environments we want to allow any origin for easier development.
-        // Instead of relying on the widget's allowed_domains list, we simply return a wildcard
-        // Access-Control-Allow-Origin header. This mirrors the behaviour of many SaaS widgets
-        // (e.g., Twilio, LiveChat) during development.
-        if (app()->environment('local', 'testing')) {
-            if ($request->getMethod() === 'OPTIONS') {
-                // Pre‑flight response with wildcard origin.
-                return response('', 204)->withHeaders([
-                    'Access-Control-Allow-Origin' => '*',
-                    'Access-Control-Allow-Methods' => 'POST, OPTIONS',
-                    'Access-Control-Allow-Headers' => 'Content-Type, X-Requested-With',
-                    'Vary' => 'Origin',
-                ]);
-            }
-
-            // Normal request – add wildcard CORS header.
-            return $this->addCorsHeaders($next($request), '*');
-        }
-
-        // Production: only allow origins that are explicitly registered for the widget.
         if ($this->isAllowed($originHost, $widget->allowed_domains ?? [])) {
             if ($request->getMethod() === 'OPTIONS') {
                 return response('', 204)->withHeaders($this->corsHeaders($origin));
