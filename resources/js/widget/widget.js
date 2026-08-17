@@ -408,9 +408,8 @@
     .ai-widget-prechat-submit:hover {
       opacity: 0.9;
     }
-
-    /* ─── 5 px padding ─── */
-    .ml-4 {margin-left: 4px}
+    
+    .ml {margin-left:4px}
 
     /* ─── Powered By ────────────────────────────────────── */
     .ai-widget-powered {
@@ -571,7 +570,7 @@
             ${avatarHTML}
             <div class="ai-widget-header-text">
               <div class="ai-widget-header-title">${title}</div>
-              <div class="ai-widget-header-subtitle">${ICONS.online}<span class"ml-4">We typically reply instantly</span></div>
+              <div class="ai-widget-header-subtitle">${ICONS.online}<span class="ml">We typically reply instantly</span></div>
             </div>
             <button class="ai-widget-close" id="close-btn">${ICONS.close}</button>
           </div>
