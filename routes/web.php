@@ -18,12 +18,6 @@ Route::get('/', function () {
     return redirect()->route('admin.dashboard');
 });
 
-// Widget test page — visit /test to verify the widget loads correctly
-Route::get('/test', function () {
-    $widget = \App\Models\Widget::first();
-    return view('widget-test', compact('widget'));
-});
-
 Route::prefix('admin')->name('admin.')->group(function () {
     // Guest Admin Auth Routes
     Route::middleware('guest:admin')->group(function () {

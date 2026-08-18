@@ -11,15 +11,21 @@ class DemoWidgetSeeder extends Seeder
 {
     public function run(): void
     {
-        // Create demo admin user
+        // Create demo admin user with a randomly generated password
+        $demoPassword = Str::password(24);
+
         AdminUser::updateOrCreate(
             ['email' => 'admin@example.com'],
             [
                 'name' => 'Demo Admin',
-                'password' => bcrypt('password'),
+                'password' => bcrypt($demoPassword),
                 'role' => 'owner',
             ]
         );
+
+        $this->command->warn('Demo admin created: admin@example.com');
+        $this->command->info('  Password: '.$demoPassword);
+        $this->command->warn('  Change this password immediately after first login.');
 
         // Create demo widget
         Widget::updateOrCreate(

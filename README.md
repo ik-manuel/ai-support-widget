@@ -18,7 +18,7 @@ Production-ready, reusable single-tenant Laravel template for embedding an AI-po
 
 1. **Clone repository & install dependencies**:
    ```bash
-   composer install
+   composer install --no-dev
    npm install
    ```
 
@@ -33,7 +33,7 @@ Production-ready, reusable single-tenant Laravel template for embedding an AI-po
    ```bash
    php artisan migrate --seed
    ```
-   *Creates default admin login (`admin@example.com` / `password`) and a demo widget.*
+   *Creates a demo admin (`admin@example.com`) with a **randomly generated password printed to the console** and a demo widget. Change the password immediately after first login.*
 
 4. **Build assets**:
    ```bash
